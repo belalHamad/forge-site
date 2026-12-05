@@ -3,7 +3,7 @@ const groups: string[][] = [
   ['/', '/ar/', '/tr/'],
   ['/android/', '/ar/android/', '/tr/android/'],
 ];
-const singles = ['/privacy.html', '/privacy-ar.html', '/support.html', '/support-ar.html'];
+const singles = ['/privacy.html', '/privacy-ar.html', '/terms.html', '/terms-ar.html', '/support.html', '/support-ar.html'];
 const langOf = (p: string) => (p.startsWith('/ar/') ? 'ar' : p.startsWith('/tr/') ? 'tr' : 'en');
 
 export function GET() {

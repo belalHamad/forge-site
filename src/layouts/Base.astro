@@ -89,6 +89,7 @@ const getHref = site.iosState === 'waitlist' ? `${p}/#notify` : site.appStoreUrl
       <div class="foot-links">
         <a href={lang === 'ar' ? '/support-ar.html' : '/support.html'}>{s.footer.support}</a>
         <a href={lang === 'ar' ? '/privacy-ar.html' : '/privacy.html'}>{s.footer.privacy}</a>
+        <a href={lang === 'ar' ? '/terms-ar.html' : '/terms.html'}>{lang === 'ar' ? 'شروط الاستخدام' : lang === 'tr' ? 'Kullanım Koşulları' : 'Terms'}</a>
         <a href="/mosque-data.html">{s.footer.mosque}</a>
         <a href={`${p}/android/`}>{s.nav.android}</a>
         <span dir="ltr">{site.supportEmail}</span>
