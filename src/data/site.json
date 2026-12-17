@@ -1,8 +1,8 @@
 {
-  "iosState": "waitlist",
+  "iosState": "live",
   "androidState": "waitlist",
-  "appStoreId": "",
-  "appStoreUrl": "",
+  "appStoreId": "6817300775",
+  "appStoreUrl": "https://apps.apple.com/app/id6817300775",
   "playUrl": "",
   "teamId": "53T98NLS49",
   "bundleId": "com.bilalhammad.forge.native",

@@ -37,7 +37,7 @@ const icons: Record<string, string> = {
         </div>
         <p class="hero-meta">
           <span class="chip"><b>{money(pricing.founders.yearly)}</b>&nbsp;{s.hero.perYear} · {s.hero.founders}</span>
-          <span class="chip">{s.hero.launch}</span>
+          <span class="chip">{site.iosState === 'live' ? s.hero.launchLive : s.hero.launch}</span>
         </p>
         <div class="strip-wrap">
           <ol class="strip" aria-hidden="true">{Array.from({ length: 30 }, (_, i) => <li style={`--d:${i}`}></li>)}</ol>
