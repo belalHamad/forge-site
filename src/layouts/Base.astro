@@ -40,6 +40,16 @@ const getHref = site.iosState === 'waitlist' ? `${p}/#notify` : site.appStoreUrl
 {noindex ? <meta name="robots" content="noindex, nofollow"> : <link rel="canonical" href={url(lang)}>}
 {!noindex && langs.map((l) => <link rel="alternate" hreflang={l} href={url(l)}>)}
 {!noindex && <link rel="alternate" hreflang="x-default" href={url('en')}>}
+{lang === 'en' && !noindex && <script is:inline define:vars={{ path }}>
+  // Open in the visitor's language: Arabic or Turkish phones go to /ar or /tr, unless they picked a language here before.
+  try {
+    var saved = localStorage.getItem('forge-lang');
+    var want = saved || (navigator.languages || [navigator.language || 'en'])
+      .map(function (x) { return String(x).slice(0, 2).toLowerCase(); })
+      .find(function (x) { return x === 'ar' || x === 'tr' || x === 'en'; });
+    if (want === 'ar' || want === 'tr') location.replace('/' + want + path + location.search + location.hash);
+  } catch (e) {}
+</script>}
 <meta name="theme-color" content="#0E0B09">
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
@@ -77,7 +87,7 @@ const getHref = site.iosState === 'waitlist' ? `${p}/#notify` : site.appStoreUrl
       </nav>
     )}
     <nav class="lang" aria-label={s.nav.language} style={minimal ? 'margin-inline-start:auto' : ''}>
-      {langs.map((l) => <a href={`${prefix(l)}${path}`} hreflang={l} lang={l} aria-current={l === lang ? 'true' : 'false'}>{short[l]}</a>)}
+      {langs.map((l) => <a href={`${prefix(l)}${path}`} hreflang={l} lang={l} aria-current={l === lang ? 'true' : 'false'} onclick={`try{localStorage.setItem('forge-lang','${l}')}catch(e){}`}>{short[l]}</a>)}
     </nav>
     {!minimal && <a class="btn btn-ember head-cta" href={getHref}>{s.nav.get}</a>}
   </div>
