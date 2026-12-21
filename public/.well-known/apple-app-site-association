@@ -9,6 +9,14 @@
           {
             "/": "/join/*",
             "comment": "Group invites"
+          },
+          {
+            "/": "/circle/start",
+            "comment": "Start my circle (Halaqa / Coach), 1.1"
+          },
+          {
+            "/": "/circle/start/*",
+            "comment": "Start my circle (Halaqa / Coach), 1.1"
           }
         ]
       }

@@ -1,0 +1,105 @@
+---
+// https://forgeyourhabit.com/circle/start: the teacher's "Start my circle" link (INSTR-061 #1, 1.1).
+// With Forge installed the link opens the app (AASA / assetlinks); this page is for someone without it.
+import Base from '../../../layouts/Base.astro';
+import WaitlistForm from '../../../components/WaitlistForm.astro';
+import site from '../../../data/site.json';
+const strings = {
+  en: {
+    eyebrow: 'Invitation', title: 'Start your circle on Forge',
+    lead: 'Forge is where your circle meets: assignments, recitations and your review, in one place.',
+    step1: 'Get Forge', step2: 'Open Forge and start my circle',
+    premium: 'Starting or joining a circle needs Forge Premium.',
+    androidTitle: 'Forge for Android is coming soon',
+    androidP: 'Leave your e-mail and we will tell you when it is ready.',
+    desktop: 'Open this link on your phone to start your circle.',
+  },
+  ar: {
+    eyebrow: 'دعوة', title: 'ابدأ حلقتك على Forge',
+    lead: 'في Forge تلتقي حلقتك: الواجبات والتلاوات ومراجعتك، في مكان واحد.',
+    step1: 'حمّل Forge', step2: 'افتح Forge وابدأ حلقتي',
+    premium: 'بدء حلقة أو الانضمام إليها يحتاج إلى Forge Premium.',
+    androidTitle: 'Forge لأندرويد قريبًا',
+    androidP: 'اترك بريدك الإلكتروني وسنخبرك حين يصبح جاهزًا.',
+    desktop: 'افتح هذا الرابط على هاتفك لتبدأ حلقتك.',
+  },
+  tr: {
+    eyebrow: 'Davet', title: "Halkanızı Forge'da başlatın",
+    lead: 'Halkanız Forge\u2019da buluşur: ödevler, tilavetler ve değerlendirmeniz tek yerde.',
+    step1: "Forge'u indirin", step2: "Forge'u açın ve halkamı başlatın",
+    premium: 'Bir halka başlatmak veya katılmak Forge Premium gerektirir.',
+    androidTitle: 'Android için Forge yakında',
+    androidP: 'E-postanızı bırakın, hazır olduğunda size haber verelim.',
+    desktop: 'Halkanızı başlatmak için bu bağlantıyı telefonunuzda açın.',
+  },
+};
+const s = strings.en;
+const appStore = site.iosState === 'waitlist' ? '' : site.appStoreUrl;
+const play = site.androidState === 'live' ? site.playUrl : '';
+---
+<Base lang="en" title={s.title} description={s.lead} path="/circle/start/" noindex minimal>
+  <meta slot="head" name="referrer" content="no-referrer">
+  {site.appStoreId && <meta slot="head" name="apple-itunes-app" content={`app-id=${site.appStoreId}, app-argument=forge://circle/start`}>}
+  <section class="cs">
+    <div class="wrap cs-card">
+      <div class="glow" aria-hidden="true"></div>
+      <p class="eyebrow" data-k="eyebrow">{s.eyebrow}</p>
+      <h1 data-k="title">{s.title}</h1>
+      <p class="lead" data-k="lead">{s.lead}</p>
+      <div id="c-ios" class="steps" hidden>
+        <a class="step btn btn-ember" href={appStore || '#c-notify'}><b>1</b> <span data-k="step1">{s.step1}</span></a>
+        <a class="step btn btn-ghost" id="c-open" href="forge://circle/start"><b>2</b> <span data-k="step2">{s.step2}</span></a>
+      </div>
+      <div id="c-android" hidden>
+        {play ? (
+          <div class="steps">
+            <a class="step btn btn-ember" href={play}><b>1</b> <span data-k="step1">{s.step1}</span></a>
+            <a class="step btn btn-ghost" id="c-open-a" href="forge://circle/start"><b>2</b> <span data-k="step2">{s.step2}</span></a>
+          </div>
+        ) : (
+          <div class="steps">
+            <h2 data-k="androidTitle">{s.androidTitle}</h2>
+            <p data-k="androidP">{s.androidP}</p>
+          </div>
+        )}
+      </div>
+      <p class="lead" id="c-desk" data-k="desktop" hidden>{s.desktop}</p>
+      <p class="note" data-k="premium">{s.premium}</p>
+      <div id="c-notify" class="notify" hidden><WaitlistForm lang="en" source="circle-start" id="wl-circle" /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .cs { overflow: hidden; min-height: 70vh; display: grid; align-items: center; }
+  .cs-card { position: relative; max-width: 640px; display: grid; gap: 18px; }
+  .glow { position: absolute; inset: -40px -20px auto; height: 260px; background: var(--heat); opacity: .8; z-index: -1; filter: blur(10px); }
+  .cs h1 { font-size: clamp(34px, 6vw, 56px); }
+  .cs h2 { font-size: 26px; }
+  .steps { display: grid; gap: 12px; margin-top: 8px; justify-items: start; }
+  .step b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: color-mix(in oklab, var(--on-ember) 20%, transparent); font-size: 13px; }
+  .btn-ghost.step b { background: var(--surface-2); }
+  .note { font-size: 14px; color: var(--text-2); }
+  .lead { font-size: 19px; color: var(--text-2); }
+</style>
+<script define:vars={{ strings }}>
+  const q = new URLSearchParams(location.search);
+  const ua = navigator.userAgent;
+  const nav = (navigator.language || 'en').slice(0, 2);
+  const lang = ['en', 'ar', 'tr'].includes(q.get('l')) ? q.get('l') : (['ar', 'tr'].includes(nav) ? nav : 'en');
+  const S = strings[lang];
+  const root = document.documentElement;
+  root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-k]').forEach((el) => { const k = el.getAttribute('data-k'); if (S[k]) el.textContent = S[k]; });
+  // Pass the optional circle name on to the app, the same way the apps read the link.
+  const n = (q.get('n') || '').trim().slice(0, 60);
+  const deep = 'forge://circle/start' + (n ? '?n=' + encodeURIComponent(n) : '');
+  const show = (id) => { const el = document.getElementById(id); if (el) el.hidden = false; };
+  const ios = /iPhone|iPad|iPod/.test(ua) || (ua.includes('Macintosh') && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(ua);
+  if (ios) { show('c-ios'); document.getElementById('c-open').href = deep; }
+  else if (android) {
+    show('c-android');
+    const oa = document.getElementById('c-open-a');
+    if (oa) oa.href = deep; else show('c-notify');
+  } else { show('c-desk'); }
+</script>
